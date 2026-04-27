@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS PC — Panel Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- OVERLAY SIDEBAR MÓVIL -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">GALLETA<em>PC</em></span>
+      <button class="sidebar-close" id="btnSidebarClose" aria-label="Cerrar menú">✕</button>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">◈</span> Productos
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">◉</span> Categorías
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">◎</span> Inventario
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Superusuario</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOPBAR MÓVIL -->
+    <div class="topbar">
+      <button class="hamburger" id="btnHamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NEXUS<em>PC</em></span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnNuevoTopbar">+ Nuevo</button>
+    </div>
+
+    <!-- HEADER DESKTOP -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="page-title">Gestión de <span>Productos</span></h1>
+        <p class="page-sub">Panel de administración · GALLETA PC</p>
+      </div>
+      <button class="btn btn-primary" id="btnNuevo">
+        <span>+</span> Nuevo Producto
+      </button>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RAM</div>
+        <div class="stat-value" id="statRAM">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">GPU</div>
+        <div class="stat-value" id="statGPU">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CPU</div>
+        <div class="stat-value" id="statCPU">0</div>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters-bar">
+      <input type="text" id="searchInput" class="input-search" placeholder="Buscar producto..." />
+      <select id="filterCat" class="input-select">
+        <option value="">Todas</option>
+        <option value="RAM">RAM</option>
+        <option value="Tarjeta de Video">GPU</option>
+        <option value="Procesador">CPU</option>
+      </select>
+    </div>
+
+    <!-- TABLA (desktop / tablet) -->
+    <div class="table-wrapper" id="tableWrapper">
+      <table class="table" id="tablaProductos">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyProductos"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <span class="empty-icon">◇</span>
+        <p>No hay productos. ¡Agrega uno!</p>
+      </div>
+    </div>
+
+    <!-- CARDS MÓVIL -->
+    <div class="cards-grid" id="cardsGrid"></div>
+    <div class="empty-state-mobile" id="emptyStateMobile" style="display:none;">
+      <span class="empty-icon">◇</span>
+      <p>No hay productos. ¡Agrega uno!</p>
+    </div>
+
+  </main>
+
+  <!-- MODAL PRODUCTO -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nuevo Producto</h2>
+        <button class="modal-close" id="btnCerrarModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="productoId" />
+        <div class="form-group">
+          <label>Nombre del Producto</label>
+          <input type="text" id="inputNombre" class="form-input" placeholder="ej. Kingston Fury 16GB DDR5" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="inputCategoria" class="form-input">
+              <option value="RAM">RAM</option>
+              <option value="Tarjeta de Video">Tarjeta de Video</option>
+              <option value="Procesador">Procesador</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Marca</label>
+            <input type="text" id="inputMarca" class="form-input" placeholder="ej. Kingston, NVIDIA" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio (USD)</label>
+            <input type="number" id="inputPrecio" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" id="inputStock" class="form-input" placeholder="0" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="inputDescripcion" class="form-input form-textarea" placeholder="Especificaciones técnicas..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnCancelar">Cancelar</button>
+        <button class="btn btn-primary" id="btnGuardar">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Confirmar Eliminación</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">¿Estás seguro de que deseas eliminar este producto? Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnConfirmNo">Cancelar</button>
+        <button class="btn btn-danger" id="btnConfirmSi">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
